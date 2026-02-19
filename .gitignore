@@ -1,0 +1,19 @@
+# Chrome extension build artefacts
+*.zip
+*.crx
+*.pem
+
+# Python helpers used during development
+icons/make_icons.py
+__pycache__/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor directories
+.vscode/
+.idea/
+*.swp
+*.swo

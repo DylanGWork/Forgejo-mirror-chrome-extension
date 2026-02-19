@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Privacy Policy — Forgejo Mirror</title>
+  <style>
+    body {
+      max-width: 680px;
+      margin: 40px auto;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #24292f;
+      padding: 0 20px 60px;
+    }
+    h1 { font-size: 24px; border-bottom: 1px solid #d0d7de; padding-bottom: 10px; }
+    h2 { font-size: 17px; margin-top: 32px; }
+    p  { margin: 10px 0; }
+    ul { padding-left: 24px; }
+    li { margin: 6px 0; }
+    code {
+      background: #f6f8fa;
+      border: 1px solid #d0d7de;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 13px;
+    }
+    .last-updated { color: #57606a; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy — Forgejo Mirror</h1>
+  <p class="last-updated">Last updated: January 2025</p>
+
+  <p>
+    Forgejo Mirror is a Chrome extension that mirrors GitHub organisation and user
+    repositories to a self-hosted Forgejo instance. This policy explains exactly
+    what data the extension accesses and where it goes.
+  </p>
+
+  <h2>Data we collect</h2>
+  <p>We collect no data. The extension does not have any servers, analytics, or
+  telemetry of any kind.</p>
+
+  <h2>Data stored locally in your browser</h2>
+  <p>The extension stores the following in Chrome's built-in storage:</p>
+  <ul>
+    <li>
+      <strong>chrome.storage.sync</strong> — your settings (Forgejo URL, Forgejo API
+      token, optional GitHub token, mirror interval, and mirror options). These are
+      synced across your own Chrome profile by Google if Chrome Sync is enabled.
+      They are never sent to any server controlled by this extension.
+    </li>
+    <li>
+      <strong>chrome.storage.local</strong> — temporary migration job state (progress
+      counters, current repo name, error log). This stays on your device only and is
+      cleared when you start a new migration.
+    </li>
+  </ul>
+
+  <h2>Network requests made by the extension</h2>
+  <p>The extension makes requests to exactly three destinations:</p>
+  <ul>
+    <li>
+      <strong>api.github.com</strong> — to fetch the list of public repositories for
+      the GitHub organisation or user you are currently viewing. This uses the standard
+      GitHub REST API. If you provide a GitHub token in settings, it is sent as a
+      Bearer token in the Authorization header of these requests only.
+    </li>
+    <li>
+      <strong>Your self-hosted Forgejo instance</strong> (the URL you configure in
+      settings) — to create mirror repositories via the Forgejo REST API. Your Forgejo
+      API token is sent only to this address.
+    </li>
+    <li>
+      <strong>github.com</strong> — read-only access to determine the current tab URL
+      so the extension can detect which GitHub organisation page you are viewing.
+      No data is sent to github.com by the extension.
+    </li>
+  </ul>
+
+  <h2>Credentials and tokens</h2>
+  <ul>
+    <li>Your Forgejo API token is stored in <code>chrome.storage.sync</code> and sent
+    only to your Forgejo instance URL.</li>
+    <li>Your optional GitHub personal access token is stored in
+    <code>chrome.storage.sync</code> and sent only to <code>api.github.com</code>.</li>
+    <li>Neither token is ever logged, shared, or sent anywhere else.</li>
+  </ul>
+
+  <h2>Third-party services</h2>
+  <p>
+    This extension does not use any third-party analytics, crash reporting, advertising,
+    or tracking services.
+  </p>
+
+  <h2>Permissions justification</h2>
+  <ul>
+    <li><code>activeTab</code> / <code>tabs</code> — to read the current tab URL and
+    detect which GitHub organisation page you are on.</li>
+    <li><code>storage</code> — to save your settings and migration progress locally.</li>
+    <li><code>alarms</code> — to keep the background service worker alive during
+    long-running migrations of large organisations.</li>
+    <li><code>https://api.github.com/*</code> — to fetch repository lists from GitHub.</li>
+    <li><code>http://*/*</code> and <code>https://*/*</code> — to communicate with
+    your self-hosted Forgejo instance, which may be on a local network address
+    (e.g. <code>http://192.168.1.x:3000</code>).</li>
+  </ul>
+
+  <h2>Open source</h2>
+  <p>
+    This extension is fully open source under the MIT licence. You can inspect the
+    complete source code at
+    <a href="https://github.com/DylanGWork/Forgejo-mirror-chrome-extension">
+      github.com/DylanGWork/Forgejo-mirror-chrome-extension
+    </a>.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions or concerns? Open an issue on the
+    <a href="https://github.com/DylanGWork/Forgejo-mirror-chrome-extension/issues">
+      GitHub repository</a>.
+  </p>
+</body>
+</html>

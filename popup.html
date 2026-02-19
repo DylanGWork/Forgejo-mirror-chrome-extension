@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Forgejo Mirror</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      width: 320px;
+      min-height: 180px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      padding: 14px;
+      margin: 0;
+      background: #0d1117;
+      color: #e6edf3;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .badge-running  { background: #1f6feb; color: #fff; }
+    .badge-fetching { background: #6e40c9; color: #fff; }
+    .badge-complete { background: #238636; color: #fff; }
+    .badge-error    { background: #da3633; color: #fff; }
+    .badge-paused   { background: #9e6a03; color: #fff; }
+    .badge-warning  { background: #9e6a03; color: #fff; }
+
+    .org-label {
+      font-size: 12px;
+      color: #8b949e;
+      margin-bottom: 10px;
+    }
+
+    .org-name {
+      color: #58a6ff;
+      font-weight: 600;
+    }
+
+    .not-github {
+      color: #8b949e;
+      font-style: italic;
+    }
+
+    .progress-wrap {
+      height: 6px;
+      background: #21262d;
+      border-radius: 3px;
+      margin: 10px 0 8px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: #238636;
+      border-radius: 3px;
+      transition: width 0.4s ease;
+      width: 0%;
+    }
+
+    .stats {
+      display: flex;
+      gap: 0;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .stat {
+      text-align: center;
+      flex: 1;
+    }
+
+    .stat-val {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      color: #e6edf3;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 10px;
+      color: #8b949e;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .current-repo {
+      font-size: 11px;
+      color: #8b949e;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-height: 16px;
+      margin-bottom: 8px;
+    }
+
+    .error-msg {
+      font-size: 11px;
+      color: #f85149;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.15s;
+    }
+
+    #btn-start {
+      background: #238636;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    #btn-start:hover:not(:disabled) { background: #2ea043; }
+    #btn-start:disabled {
+      background: #21262d;
+      color: #484f58;
+      cursor: not-allowed;
+    }
+
+    #btn-stop {
+      background: #21262d;
+      color: #f85149;
+      border: 1px solid #30363d;
+      margin-bottom: 6px;
+    }
+    #btn-stop:hover { background: #2d1f1e; }
+
+    /* Large repo warning card */
+    .warn-box {
+      background: #2d1f00;
+      border: 1px solid #9e6a03;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .warn-box .warn-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #e3b341;
+      margin-bottom: 4px;
+    }
+    .warn-box .warn-detail {
+      font-size: 11px;
+      color: #c9d1d9;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .warn-box .warn-detail strong { color: #e6edf3; }
+    .warn-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .warn-actions button {
+      flex: 1;
+      padding: 6px 8px;
+      font-size: 12px;
+      margin-bottom: 0;
+    }
+    #btn-confirm-mirror { background: #238636; color: #fff; }
+    #btn-confirm-mirror:hover { background: #2ea043; }
+    #btn-confirm-skip  { background: #21262d; color: #e6edf3; border: 1px solid #30363d; }
+    #btn-confirm-skip:hover  { background: #2d333b; }
+    #btn-confirm-stop  { background: #21262d; color: #f85149; border: 1px solid #30363d; }
+    #btn-confirm-stop:hover  { background: #2d1f1e; }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+
+    .footer a {
+      font-size: 11px;
+      color: #58a6ff;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .footer a:hover { text-decoration: underline; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>
+      Forgejo Mirror
+      <span id="status-badge" class="badge hidden"></span>
+    </h2>
+  </div>
+
+  <div class="org-label">
+    Org: <span id="org-name" class="not-github">— open a GitHub org page —</span>
+  </div>
+
+  <div id="progress-section" class="hidden">
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-val" id="stat-done">0</span>
+        <span class="stat-label">Mirrored</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val" id="stat-skipped">0</span>
+        <span class="stat-label">Skipped</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val" id="stat-errors">0</span>
+        <span class="stat-label">Errors</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val" id="stat-total">0</span>
+        <span class="stat-label">Total</span>
+      </div>
+    </div>
+    <div class="current-repo" id="current-repo"></div>
+  </div>
+
+  <div class="error-msg hidden" id="error-msg"></div>
+
+  <!-- Large repo warning — shown when status === WAITING_CONFIRM -->
+  <div class="warn-box hidden" id="warn-box">
+    <div class="warn-title">⚠ Large repository detected</div>
+    <div class="warn-detail" id="warn-detail"></div>
+    <div class="warn-actions">
+      <button id="btn-confirm-mirror">Mirror it</button>
+      <button id="btn-confirm-skip">Skip</button>
+      <button id="btn-confirm-stop">Stop</button>
+    </div>
+  </div>
+
+  <button id="btn-start" disabled>Mirror All Repos</button>
+  <button id="btn-stop" class="hidden">Stop Migration</button>
+
+  <div class="footer">
+    <a id="link-settings">Settings</a>
+    <a id="link-errors" class="hidden">View Errors</a>
+  </div>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

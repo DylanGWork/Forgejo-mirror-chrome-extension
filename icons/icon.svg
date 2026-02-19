@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <!-- Drop shadow for depth -->
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+    <!-- Subtle inner glow on background -->
+    <radialGradient id="bgGrad" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#2d3f55"/>
+      <stop offset="100%" stop-color="#1f2937"/>
+    </radialGradient>
+    <!-- Orange gradient for accent ring -->
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff7043"/>
+      <stop offset="100%" stop-color="#e64a19"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background rounded rectangle -->
+  <rect x="4" y="4" width="120" height="120" rx="22" ry="22"
+        fill="url(#bgGrad)" filter="url(#shadow)"/>
+
+  <!-- Forgejo-orange accent: thin decorative ring segment (top-right arc) -->
+  <circle cx="64" cy="64" r="46"
+        fill="none"
+        stroke="url(#orangeGrad)"
+        stroke-width="3.5"
+        stroke-dasharray="72 217"
+        stroke-dashoffset="-130"
+        stroke-linecap="round"/>
+
+  <!-- === SYNC / MIRROR ARROWS === -->
+  <!-- 
+       Two opposing curved arrows drawn as paths.
+       Upper arrow: curves left-to-right across the top, arrowhead pointing right.
+       Lower arrow: curves right-to-left across the bottom, arrowhead pointing left.
+       Together they form the classic circular-sync symbol.
+  -->
+
+  <!-- Upper curved arrow (left to right) -->
+  <!-- Arc path from left anchor to right anchor, curving upward -->
+  <path d="M 30 58 A 36 28 0 0 1 98 58"
+        fill="none"
+        stroke="white"
+        stroke-width="8"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+  <!-- Arrowhead at right end of upper arc, pointing right-downward -->
+  <polyline points="88,46 98,58 86,62"
+        fill="none"
+        stroke="white"
+        stroke-width="8"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+  <!-- Lower curved arrow (right to left) -->
+  <!-- Arc path from right anchor to left anchor, curving downward -->
+  <path d="M 98 70 A 36 28 0 0 1 30 70"
+        fill="none"
+        stroke="white"
+        stroke-width="8"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+  <!-- Arrowhead at left end of lower arc, pointing left-upward -->
+  <polyline points="40,82 30,70 42,66"
+        fill="none"
+        stroke="white"
+        stroke-width="8"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Forgejo Mirror",
+  "version": "1.0.0",
+  "description": "Mirror entire GitHub organisations to your self-hosted Forgejo instance in one click. Auto-creates orgs, skips existing repos, warns on large repos, and runs in the background.",
+  "author": "Dylan",
+  "homepage_url": "https://github.com/DylanGWork/Forgejo-mirror-chrome-extension",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabs",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://api.github.com/*",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Forgejo Mirror",
+    "default_icon": {
+      "16":  "icons/icon16.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16":  "icons/icon16.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}
